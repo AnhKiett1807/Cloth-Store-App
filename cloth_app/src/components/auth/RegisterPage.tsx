@@ -27,7 +27,6 @@ const RegisterPage = () => {
       setError("Passwords do not match. Please check again.");
       return;
     }
-    console.log("Register Data:", formData);
   };
 
   return (
