@@ -10,11 +10,11 @@ export type Product = {
 };
 
 export const brands = [
-  { name: "CHANEL", cls: "chanel" },
-  { name: "LOUIS VUITTON", cls: "lv" },
-  { name: "PRADA", cls: "prada" },
-  { name: "Calvin Klein", cls: "ck" },
-  { name: "DENIM", cls: "denim" },
+  { name: "CHANEL", className: "font-montserrat text-[28px] font-extrabold tracking-[0.12em]" },
+  { name: "LOUIS VUITTON", className: "font-josefin text-[21px] font-semibold tracking-[0.1em]" },
+  { name: "PRADA", className: "font-playfair text-[32px] font-black tracking-[0.06em]" },
+  { name: "Calvin Klein", className: "font-jost text-[32px] tracking-[-0.03em]" },
+  { name: "DENIM", className: "font-krona text-2xl tracking-[-0.02em]" },
 ];
 
 export const heroImages = {
