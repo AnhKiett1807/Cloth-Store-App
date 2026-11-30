@@ -1,4 +1,3 @@
-import "./App.css";
 import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
@@ -18,7 +17,7 @@ import ProductsPage from "./components/admin/ProductsPage";
 
 function StoreLayout() {
   return (
-    <div className="page">
+    <div className="min-h-screen bg-white font-poppins text-black">
       <Header />
       <Outlet />
       <Footer />

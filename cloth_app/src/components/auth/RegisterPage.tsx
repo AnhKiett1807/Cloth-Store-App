@@ -126,8 +126,7 @@ const RegisterPage = () => {
 
           <Button
             type="submit"
-            style={{ backgroundColor: "#000000", color: "#ffffff" }}
-            className="mt-3 h-11 w-full rounded-lg text-sm font-medium transition-opacity hover:opacity-90"
+            className="mt-3 h-11 w-full rounded-lg bg-black text-sm font-medium text-white transition-opacity hover:opacity-90"
           >
             Create Account
           </Button>

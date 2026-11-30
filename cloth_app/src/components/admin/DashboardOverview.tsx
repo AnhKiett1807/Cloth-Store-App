@@ -96,8 +96,7 @@ const DashboardOverview = () => {
                 </div>
 
                 <Button
-                    style={{ backgroundColor: "#000000", color: "#ffffff" }}
-                    className="h-10 gap-2 rounded-lg px-4"
+                    className="h-10 gap-2 rounded-lg bg-black px-4 text-white"
                     render={<Link to="/admin/products" />}
                 >
                     <Plus className="w-4 h-4" />
@@ -106,7 +105,7 @@ const DashboardOverview = () => {
             </div>
 
             {/* KPI */}
-            <div className="grid gap05 sm: grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
                 {stats.map((stat) => {
                     const Icon = stat.icon;
                     return (
@@ -115,7 +114,7 @@ const DashboardOverview = () => {
                             className="rounded-xl border border-zinc-200 bg-white p-6 shadow-xs"
                         >
                             <div className="flex items-center justify-between">
-                                <span className="text-sm font-medium test-zinc-500">
+                                <span className="text-sm font-medium text-zinc-500">
                                     {stat.title}
                                 </span>
                                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-900">
@@ -135,7 +134,7 @@ const DashboardOverview = () => {
             </div>
 
             {/* Product price */}
-            <Card className="overflow-hidden rounded-xl border border0zinc-200 bg-white shadow-xs">
+            <Card className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs">
                 <div className="flex items-center justify-between border-b border-zinc-200 p-6">
                     <div>
                         <h3 className="text-base font-semibold text-zinc-900">

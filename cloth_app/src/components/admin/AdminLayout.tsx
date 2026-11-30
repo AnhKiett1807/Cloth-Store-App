@@ -52,7 +52,7 @@ const AdminLayout = () => {
                                 to={item.path}
                                 key={item.path}
                                 onClick={() => setSidebarOpen(false)}
-                                className={`flex items-center gap-3 rounded=lg px-3.5 py-2.5 text-sm font-medium transition-colors ${isActive
+                                className={`flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${isActive
                                     ? "bg-zinc-900 text-white"
                                     : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
                                     }`}>
@@ -98,12 +98,12 @@ const AdminLayout = () => {
                         </h2>
                     </div>
 
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-900 text0sm font-semibold text-white">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-900 text-sm font-semibold text-white">
                         AD
                     </div>
                 </header>
 
-                <main className="flex01 p-6 lg:p-8">
+                <main className="flex-1 p-6 lg:p-8">
                     <Outlet />
                 </main>
             </div>

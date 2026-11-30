@@ -12,11 +12,11 @@ export default function Countdown({ seconds }: { seconds: number }) {
   ];
 
   return (
-    <div className="timer">
+    <div className="flex gap-3">
       {items.map(([label, value]) => (
-        <div key={label} className="time-box">
-          <strong>{pad(value)}</strong>
-          <span>{label}</span>
+        <div key={label} className="w-16 rounded bg-white py-2.5 text-center">
+          <strong className="block text-[22px]">{pad(value)}</strong>
+          <span className="text-[11px] text-[#6b6b6b]">{label}</span>
         </div>
       ))}
     </div>
