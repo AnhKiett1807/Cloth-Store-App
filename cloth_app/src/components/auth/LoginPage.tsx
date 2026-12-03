@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { login } from "@/lib/auth";
 import { Eye, EyeOff } from "lucide-react";
 import { Card } from "../ui/card";
 import { Label } from "../ui/label";
@@ -10,9 +11,19 @@ const LoginPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError("");
+
+    try {
+      const user = await login(email, password);
+      navigate(user.role === "ADMIN" ? "/admin" : "/", { replace: true });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Đăng nhập thất bại");
+    }
   };
 
   return (
@@ -81,7 +92,7 @@ const LoginPage = () => {
               </button>
             </div>
           </div>
-
+          {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
           {/* Nút bấm tách biệt khỏi nền xám CardFooter */}
           <div className="mt-2 flex flex-col gap-3.5">
             <Button

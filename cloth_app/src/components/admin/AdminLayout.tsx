@@ -1,5 +1,7 @@
 import { LayoutDashboard, LogOut, Menu, Package, Settings, ShoppingBag, Store, Users, X } from "lucide-react"
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { logout } from "@/lib/auth";
 import { Link, Outlet, useLocation } from "react-router-dom"
 import { Button } from "../ui/button";
 
@@ -14,6 +16,17 @@ const navItems = [
 const AdminLayout = () => {
     const location = useLocation();
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+        try {
+            const response = await logout();
+            if (!response.ok) throw new Error("Đăng xuất thất bại");
+            navigate("/login", { replace: true });
+        } catch (error) {
+            window.alert("Không thể đăng xuất. Vui lòng thử lại sau.");
+        }
+    };
 
     return (
         <div className="flex min-h-screen bg-zinc-50 text-zinc-900">
@@ -88,8 +101,8 @@ const AdminLayout = () => {
                 <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-zinc-200 bg-white px-6">
                     <div className="flex items-center gap-3">
                         <button
-                        onClick={() => setSidebarOpen(true)}
-                        className="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 lg:hidden"
+                            onClick={() => setSidebarOpen(true)}
+                            className="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 lg:hidden"
                         >
                             <Menu className="h-5 w-5" />
                         </button>

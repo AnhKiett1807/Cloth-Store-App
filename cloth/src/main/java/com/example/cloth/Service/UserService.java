@@ -58,6 +58,9 @@ public class UserService {
         user.setPassword(passwordEncoder.encode(req.password()));
         user.setFullName(req.fullName());
 
+        user.setRole("STAFF");
+        user.setEnabled(true);
+
         return UserResponse.from(userRepository.save(user));
     }
 

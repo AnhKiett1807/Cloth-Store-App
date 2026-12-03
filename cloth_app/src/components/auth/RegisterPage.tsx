@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { register } from "@/lib/auth";
 import { Eye, EyeOff } from "lucide-react";
 import { Card } from "../ui/card";
 import { Label } from "../ui/label";
@@ -9,23 +10,47 @@ import { Button } from "../ui/button";
 const RegisterPage = () => {
   const [formData, setFormData] = useState({
     fullName: "",
+    username: "",
     email: "",
     password: "",
     confirmPassword: "",
   });
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.id]: e.target.value });
     setError("");
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match. Please check again.");
+    setError("");
+
+    const { username, email, password, fullName, confirmPassword } = formData;
+
+    if (password !== confirmPassword) {
+      setError("Mật khẩu xác nhận không khớp.");
       return;
+    }
+
+    try {
+      const response = await register(username, email, password, fullName);
+
+      if (!response.ok) {
+        setError(
+          response.status === 409
+            ? "Email hoặc tên đăng nhập đã được sử dụng."
+            : "Đăng ký thất bại. Vui lòng kiểm tra thông tin.",
+        );
+        return;
+      }
+
+      navigate("/login", { replace: true });
+    } catch {
+      setError("Không thể kết nối đến máy chủ.");
     }
   };
 
@@ -60,6 +85,17 @@ const RegisterPage = () => {
               value={formData.fullName}
               onChange={handleChange}
               className="h-11 rounded-lg border-zinc-300 bg-white px-3.5 text-sm text-zinc-900 focus-visible:border-black focus-visible:ring-0"
+            />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="username">Tên đăng nhập</Label>
+            <Input
+              id="username"
+              autoComplete="username"
+              value={formData.username}
+              onChange={handleChange}
+              required
             />
           </div>
 
