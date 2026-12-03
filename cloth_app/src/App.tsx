@@ -49,9 +49,9 @@ export default function App() {
         {/* Nhóm route khách hàng (có Header & Footer) */}
         <Route element={<StoreLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
         </Route>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
 
         {/* Nhóm route Admin (Sidebar + Topbar riêng) */}
         <Route path="/admin" element={<AdminLayout />}>
