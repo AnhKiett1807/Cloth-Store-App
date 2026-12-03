@@ -1,44 +1,19 @@
-import "./App.css";
 import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import Header from "./components/Header";
-import Hero from "./components/Hero";
-import Brands from "./components/Brands";
-import Deals from "./components/Deals";
-import NewArrivals from "./components/NewArrivals";
-import FeaturedProduct from "./components/FeaturedProduct";
-import Features from "./components/Features";
-import Instagram from "./components/Instagram";
-import Testimonial from "./components/Testimonial";
-import Newsletter from "./components/Newsletter";
 import Footer from "./components/Footer";
 import { LoginPage, RegisterPage } from "@/components/auth";
 import AdminLayout from "./components/admin/AdminLayout";
 import DashboardOverview from "./components/admin/DashboardOverview";
 import ProductsPage from "./components/admin/ProductsPage";
+import HomePage from "./pages/home/HomePage";
 
 function StoreLayout() {
   return (
-    <div className="page">
+    <div className="min-h-screen bg-white font-poppins text-black">
       <Header />
       <Outlet />
       <Footer />
     </div>
-  );
-}
-
-function HomePage() {
-  return (
-    <>
-      <Hero />
-      <Brands />
-      <Deals />
-      <NewArrivals />
-      <FeaturedProduct />
-      <Features />
-      <Instagram />
-      <Testimonial />
-      <Newsletter />
-    </>
   );
 }
 

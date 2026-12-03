@@ -46,8 +46,7 @@ export default function ProductsPage() {
         </div>
 
         <Button
-          style={{ backgroundColor: "#000000", color: "#ffffff" }}
-          className="h-10 gap-2 rounded-lg px-4"
+          className="h-10 gap-2 rounded-lg bg-black px-4 text-white"
         >
           <Plus className="h-4 w-4" />
           New Product

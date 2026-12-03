@@ -1,9 +1,33 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Montserrat:wght@800&family=Josefin+Sans:wght@600&family=Playfair+Display:wght@900&family=Jost:wght@400&family=Krona+One&family=Volkhov:wght@700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-poppins: "Poppins", "Segoe UI", system-ui, sans-serif;
+    --font-montserrat: "Montserrat", sans-serif;
+    --font-josefin: "Josefin Sans", sans-serif;
+    --font-playfair: "Playfair Display", serif;
+    --font-jost: "Jost", sans-serif;
+    --font-krona: "Krona One", sans-serif;
+    --font-volkhov: "Volkhov", Georgia, serif;
+    --animate-deal-in: dealIn 400ms ease;
+}
+
+@keyframes dealIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
 
 @theme inline {
     --font-heading: var(--font-sans);
@@ -126,5 +150,13 @@
     }
   html {
     @apply font-sans;
+    scroll-padding-top: 72px;
+    scroll-behavior: smooth;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 }

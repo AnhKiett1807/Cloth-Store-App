@@ -97,8 +97,7 @@ const LoginPage = () => {
           <div className="mt-2 flex flex-col gap-3.5">
             <Button
               type="submit"
-              style={{ backgroundColor: "#000000", color: "#ffffff" }}
-              className="h-11 w-full rounded-lg text-sm font-medium transition-opacity hover:opacity-90"
+              className="h-11 w-full rounded-lg bg-black text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
               Sign In
             </Button>
